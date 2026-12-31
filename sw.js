@@ -2,7 +2,7 @@ self.addEventListener("install", (e) => {
   console.log("SW terinstall");
 });
 
-const CACHE_NAME = "fyzz-v6"; // penting! ganti tiap deploy biar cache ke-reset
+const CACHE_NAME = "fyzz-v7"; // penting! ganti tiap deploy biar cache ke-reset
 const urlsToCache = [
   "https://fyzz-career.vercel.app/",
   "https://fyzz-career.vercel.app/toko.html",
