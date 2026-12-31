@@ -1088,15 +1088,14 @@ i {
 }
 
 #faq {
-    height: auto;
-    min-height: 70vh;
-    padding: 3rem 0 5rem;
-    text-align: center;
-    gap: 30px;
-    background-color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    position: relative;
-    margin-top: 95px;
+  height: 70vh;
+  padding: 3rem 0;
+  text-align: center;
+  gap: 30px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  margin-top: 95px;
 }
 
 #faq button {
@@ -1223,16 +1222,9 @@ i {
 }
 
 footer {
-    padding: 4rem 0 2rem;
-    background-color: #0a192f;
-    height: auto;
-}
-
-.text-foot {
-    margin-top: 2rem;
-    padding: 8px;
-    background-color: #0f233f;
-    font-family: Arial, sans-serif;
+  padding: 6rem 0;
+  background-color: #0a192f;
+  height: 75vh;
 }
 
 .footer-list {
@@ -1270,6 +1262,12 @@ footer {
   color: orange;
 }
 
+.text-foot {
+  margin-top: 400px;
+  padding: 8px;
+  background-color: #0f233f;
+  font-family: Arial, sans-serif;
+}
 
 .text-foot p {
   text-align: center;
@@ -2207,33 +2205,4 @@ footer {
   ::-webkit-scrollbar-thumb:hover {
     background: #1e3a8a;
   }
-}
-
-/* FIX FAQ DAN FOOTER DESKTOP */
-@media (min-width: 768px) {
-
-    #faq {
-        height: auto !important;
-        min-height: 70vh;
-        padding: 3rem 0 5rem !important;
-        margin-bottom: 0 !important;
-        overflow: visible !important;
-    }
-
-    .faq-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    footer {
-        position: relative !important;
-        height: auto !important;
-        margin-top: 0 !important;
-        padding: 4rem 0 2rem !important;
-    }
-
-    .text-foot {
-        margin-top: 2rem !important;
-    }
 }
