@@ -869,5 +869,15 @@
   gambar();
 })();
 </script>
+
+    <script>
+  const tahunAwal = 2026
+  const tahunSekarang = new Date().getFullYear()
+
+  document.getElementById('tahun').textContent =
+    tahunSekarang > tahunAwal
+      ? `${tahunAwal}–${tahunSekarang}`
+      : tahunAwal
+</script>
   </body>
 </html>
