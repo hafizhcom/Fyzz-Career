@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FyzzCareer | Jasa pembuatan web landing page, CV, & Makalah</title>
+    <title>FyzzCareer | Jasa Web, CV & Website Promosi Profesional</title>
     <link rel="icon" href="favicon-2.png" type="image/png">
     <meta property="og:image" content="https://fyzz-career.vercel.app/og-imageV2.jpg">
     <meta property="og:url" content="https://fyzz-career.vercel.app/">
@@ -65,7 +66,8 @@
 
         p {
             font-size: 18px;
-            font-family: Arial, sans-serif;
+            font-family: 'Playfair Display', serif;
+    font-style: italic;
             line-height: 1.6;
             margin-bottom: 45px;
             color: black;
@@ -344,6 +346,140 @@
     });
     });
 </script>
+</script>
+
+<svg class="boneka-salju" viewBox="0 0 200 260" aria-hidden="true">
+  <!-- tumpukan salju -->
+  <ellipse cx="100" cy="244" rx="95" ry="14" fill="#dbeefa"/>
+  <!-- tangan -->
+  <path d="M62 130 L18 100 M34 111 L28 92 M138 130 L182 100 M166 111 L174 93"
+        stroke="#6b4226" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- badan dan kepala -->
+  <g fill="#fff" stroke="#b8d8ee" stroke-width="3">
+    <circle cx="100" cy="190" r="55"/>
+    <circle cx="100" cy="122" r="40"/>
+    <circle cx="100" cy="66" r="30"/>
+  </g>
+  <!-- syal -->
+  <path d="M73 86 Q100 102 127 86 L130 97 Q100 114 70 97 Z M112 100 L126 136 L112 141 L101 104 Z" fill="#e63946"/>
+  <!-- topi -->
+  <path d="M70 41 H130 M80 40 V12 H120 V40 Z" stroke="#222" stroke-width="7" stroke-linejoin="round" fill="#222"/>
+  <!-- wajah -->
+  <g fill="#222">
+    <circle cx="89" cy="59" r="4"/>
+    <circle cx="111" cy="59" r="4"/>
+    <circle cx="87" cy="78" r="2.5"/>
+    <circle cx="96" cy="82" r="2.5"/>
+    <circle cx="106" cy="82" r="2.5"/>
+    <circle cx="115" cy="78" r="2.5"/>
+    <circle cx="100" cy="126" r="4"/>
+    <circle cx="100" cy="148" r="4"/>
+    <circle cx="100" cy="182" r="4"/>
+  </g>
+  <path d="M100 65 L128 72 L99 74 Z" fill="#ff8c1a"/>
+</svg>
+
+<style>
+  .boneka-salju {
+    position: fixed;
+    right: 3vw;
+    bottom: 0;
+    width: clamp(90px, 20vw, 260px);
+    max-height: 60vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Desktop: pindah ke area putih */
+@media (min-width: 1024px) {
+  .boneka-salju {
+    left: 8vw;
+    right: auto;
+    width: clamp(160px, 14vw, 240px);
+    max-height: 38vh;
+  }
+}
+</style>
+
+<canvas id="efek" aria-hidden="true"
+  style="position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:9999"></canvas>
+
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.getElementById('efek');
+  const ctx = canvas.getContext('2d');
+
+  function ukur() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  ukur();
+  addEventListener('resize', ukur);
+
+  // ---- salju ----
+  const salju = Array.from({ length: innerWidth < 768 ? 40 : 100 }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 2.5 + 1,
+    v: Math.random() + 0.5,
+    a: Math.random() * Math.PI * 2
+  }));
+
+  // ---- kembang api ----
+  const warna = ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#007aff', '#af52de'];
+  let percikan = [];
+
+  function ledakkan(x, y) {
+    const c = warna[Math.floor(Math.random() * warna.length)];
+    const jumlah = innerWidth < 768 ? 35 : 60;
+    for (let i = 0; i < jumlah; i++) {
+      const sudut = (Math.PI * 2 * i) / jumlah;
+      const laju = Math.random() * 3 + 1.5;
+      percikan.push({ x, y, c, vx: Math.cos(sudut) * laju, vy: Math.sin(sudut) * laju, umur: 1 });
+    }
+  }
+
+  setInterval(() => {
+    if (!document.hidden) ledakkan(Math.random() * canvas.width, Math.random() * canvas.height * 0.5);
+  }, 1500);
+  addEventListener('click', e => ledakkan(e.clientX, e.clientY));
+
+  function titik(x, y, r, c) {
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function gambar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const s of salju) {
+      s.y += s.v;
+      s.a += 0.01;
+      s.x += Math.sin(s.a) * 0.5;
+      if (s.y > canvas.height) { s.y = -5; s.x = Math.random() * canvas.width; }
+      titik(s.x, s.y, s.r, 'rgba(150, 200, 240, 0.85)');
+    }
+
+    for (const p of percikan) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.98;
+      p.vy = p.vy * 0.98 + 0.04;
+      p.umur -= 0.015;
+      ctx.globalAlpha = Math.max(p.umur, 0);
+      titik(p.x, p.y, 2.5, p.c);
+    }
+    ctx.globalAlpha = 1;
+    percikan = percikan.filter(p => p.umur > 0);
+
+    requestAnimationFrame(gambar);
+  }
+  gambar();
+})();
 </script>
 </body>
 </html>
