@@ -6,21 +6,6 @@ body {
   width: 100%;
 }
 
-footer {
-    position: relative !important;
-    bottom: auto;
-    left: auto;
-    width: 100%;
-    z-index: 1;
-}
-
-#faq {
-    position: relative;
-    z-index: 2;
-    padding-bottom: 50px !important;
-    margin-bottom: 0 !important;
-}
-
 .payment-card {
   height: 100%;
   padding: 16px;
