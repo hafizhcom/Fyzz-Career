@@ -6,6 +6,205 @@ body {
   width: 100%;
 }
 
+.payment-card {
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  background: #fff;
+  color: #212529;
+  text-align: center;
+}
+.payment-logo {
+  width: 100%;
+  max-width: 140px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.contact-item {
+  height: auto !important;
+  max-height: none !important;
+  padding-bottom: 24px;
+}
+.contact-item .payment-card p {
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+.contact-item .payment-card .btn i {
+  margin: 0 6px 0 0;
+  font-size: 1rem;
+  color: inherit;
+}
+.contact-item .payment-logo {
+  height: 60px;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.faq-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.faq-list .btn {
+  text-align: left;
+  font-size: 1rem;
+}
+.footer-list { display: block; }
+.footer-item ul { list-style: none; padding-left: 0; }
+
+  /* ===== Dark mode ===== */
+  body.dark-mode #portfolio {
+    background: #0f172a;
+    color: #e2e8f0;
+  }
+
+  body.dark-mode #portfolio h2,
+  body.dark-mode #portfolio h3 {
+    color: #ffffff;
+  }
+
+  body.dark-mode #portfolio .testi {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  body.dark-mode #portfolio .desk::before {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  body.dark-mode #zoomPortfolio .modal-content {
+    background: #1e293b;
+  }
+
+  body.dark-mode #zoomPortfolio .btn-close {
+    filter: invert(1);
+  }
+
+
+  
+  /* ===== Section ===== */
+  #portfolio {
+    background: #eef2fb;
+    color: #001f3f;
+    padding: 4rem 0;
+    text-align: left;
+    overflow: hidden;
+    margin-top: 30px;
+  }
+
+  #portfolio h2,
+  #portfolio h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    color: #001f3f;
+  }
+
+  #portfolio .work {
+    margin-top: 3rem;
+  }
+
+  /* ===== Tumpukan kertas ===== */
+  #portfolio .desk {
+    position: relative;
+    max-width: 420px;
+    margin: auto;
+  }
+
+  #portfolio .desk::before,
+  #portfolio .desk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    border: 1px solid #cbd5f0;
+    transform: rotate(-4deg);
+  }
+
+  #portfolio .desk::after {
+    background: #007bff;
+    border: 0;
+    transform: rotate(3deg);
+  }
+
+  /* ===== Pratinjau utama ===== */
+  #portfolio .sheet {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 18px 40px rgba(0, 31, 63, 0.2);
+  }
+
+  #portfolio .sheet img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  #portfolio .sheet img.dark {
+    background: #262626;
+  }
+
+  /* ===== Thumbnail ===== */
+  #portfolio .thumb {
+    width: 58px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    border: 3px solid transparent;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  #portfolio .thumb.active {
+    border-color: #007bff;
+  }
+
+  #portfolio .thumb img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  /* ===== Testimoni ===== */
+  #portfolio .testi {
+    background: #fff;
+    border-left: 8px solid #ffd84d;
+    padding: 1.5rem;
+    margin: 1.5rem 0 0;
+  }
+
+  #portfolio .stars {
+    color: #e8a700;
+    letter-spacing: 3px;
+  }
+
+
+.payment-method img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  margin-right: 55px;
+}
+
+.payment-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
 #carousel {
   margin-top: 50px;
 }
@@ -68,6 +267,14 @@ i .bi-box-arrow-in-up-right:hover {
   color: white;
 }
 
+.dark-mode #hero h3 {
+  color: cyan;
+}
+
+.dark-mode .username {
+  border-bottom: 2px solid cyan;
+}
+
 .dark-mode header {
   background: linear-gradient(90deg, #111111, #1e1e1e);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -125,7 +332,7 @@ i .bi-box-arrow-in-up-right:hover {
 .dark-mode #hero {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url("bg-4.jpeg");
-  border-bottom: 1px solid white;
+    border-bottom: 2px solid white;
 }
 
 .dark-mode .about h1,
@@ -194,6 +401,12 @@ i .bi-box-arrow-in-up-right:hover {
   color: white;
 }
 
+.date-container {
+  font-size: 0.95rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+
 header {
   /*background-color: #F8F9FA;*/
   background-color: #001f3f;
@@ -254,17 +467,18 @@ header img {
 
 #hero h3 {
   word-spacing: 0.1rem;
-  color: cyan;
+  color: rgb(255, 6, 6);
   font-size: 0.96rem;
   font-weight: 500;
 }
 
 .username {
-  position: relative;
-  top: 8px;
-  left: 76%;
-  max-width: 450px;
-  border-bottom: 2px solid cyan;
+  position: fixed;
+  z-index: 9999;
+  top: 100px;
+  left: 86%;
+  max-width: 500px;
+  border-bottom: 2px solid red;
 
   padding: 15px;
   background-color: none;
@@ -277,7 +491,7 @@ header img {
   background-position: center;
   background-size: cover;
   height: 95vh;
-  border-radius: 0 0 30px 30px;
+  border-radius: 0 0 50px 50px;
 }
 
 .hero-list {
@@ -1129,6 +1343,19 @@ footer {
     box-sizing: border-box;
   }
 
+  .payment-method img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .payment-list {
+    justify-content: center;
+    align-items: center;
+    margin-right: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
   #hero h3 {
     font-size: 14px;
     margin-top: 20px;
@@ -1395,10 +1622,11 @@ footer {
   }
 
   .produk-list {
-    flex-direction: column;
     padding: 10px 0;
     align-items: center;
-    display: flex;
+    display: flex !important;
+    overflow-x: auto;
+    gap: 10px;
   }
 
   .produk {
