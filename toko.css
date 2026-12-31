@@ -2208,3 +2208,32 @@ footer {
     background: #1e3a8a;
   }
 }
+
+/* FIX FAQ DAN FOOTER DESKTOP */
+@media (min-width: 768px) {
+
+    #faq {
+        height: auto !important;
+        min-height: 70vh;
+        padding: 3rem 0 5rem !important;
+        margin-bottom: 0 !important;
+        overflow: visible !important;
+    }
+
+    .faq-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    footer {
+        position: relative !important;
+        height: auto !important;
+        margin-top: 0 !important;
+        padding: 4rem 0 2rem !important;
+    }
+
+    .text-foot {
+        margin-top: 2rem !important;
+    }
+}
