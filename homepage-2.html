@@ -7,8 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FyzzCareer | Jasa Web, CV & Website Promosi Profesional</title>
-    <link rel="icon" type="image/png" href="favicon-512.png">
-<link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon-512.png" type="image/png">
     <meta property="og:image" content="https://fyzz-career.vercel.app/og-imageV2.jpg">
     <meta property="og:url" content="https://fyzz-career.vercel.app/">
     <meta name="description" content="FyzzCareer tempat joki favorit kamu, murah, aman, cepat, dan terpercaya.">
@@ -30,7 +29,30 @@
     </header>
     <h2 data-aos="zoom-in">Selamat Datang di <b style="color: #ADD8E6; text-shadow: 2px 2px 1px black;"><br>FyzzCareer</b></h2>
     <p data-aos="zoom-in">Tempat joki favorit kamu ⭐⭐⭐ Produk pilihan, <br>kualitas terbaik, dan harga bersahabat.</p>
-    <a href="login.html" class="button">Mulai belanja 🛍️</a>
+    <a href="login.html" class="button btn-belanja">
+  <span class="tas">🛍️</span>
+  <span>Mulai belanja</span>
+  <span class="kilau"></span>
+</a>
+    <a href="#" class="btn-nexa" id="btnNexa">
+  <span class="nexa-logo-wrap">
+    <img src="nexa-logo.jpeg" alt="NexaAI" class="nexa-logo">
+    <span class="nexa-dot"></span>
+  </span>
+  <span class="nexa-text">
+    <strong>NexaAI</strong>
+    <small>Bingung pilih? Tanya Nexa aja ✨</small>
+  </span>
+  <span class="nexa-badge">AI</span>
+</a>
+
+<div id="nexaToast" class="nexa-toast">
+  <img src="nexa-logo.jpeg" alt="NexaAI">
+  <div>
+    <strong>NexaAI</strong>
+    <small>Nexa akan hadir pada Januari 2027</small>
+  </div>
+</div>
 
     <p class="create" style="text-align: center; color: #ADD8E6; text-shadow: none; font-size: 15px; margin-top: 35px;">Developed by FyzzCareer</p>
     <style>
@@ -125,6 +147,212 @@
 
 ::-webkit-scrollbar-thumb:hover {
     background: #1E3A8A;
+}
+
+/* ===== TOMBOL NexaAI ===== */
+@property --sudut{
+  syntax:'<angle>';
+  initial-value:0deg;
+  inherits:false;
+}
+
+.btn-nexa{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(90%,420px);
+  margin:14px auto 0;
+  padding:10px 18px 10px 12px;
+  border-radius:999px;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(30,64,255,.35),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:.25s ease;
+  box-sizing:border-box;
+}
+
+/* efek listrik muter */
+.btn-nexa::before{
+  content:'';
+  position:absolute;
+  inset:-2px;
+  border-radius:999px;
+  padding:2px;
+  background:conic-gradient(
+    from var(--sudut),
+    transparent 0deg,#00e5ff 40deg,#fff 55deg,#7c4dff 80deg,
+    transparent 130deg,transparent 180deg,
+    #00e5ff 220deg,#fff 235deg,#2979ff 260deg,transparent 310deg
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  animation:listrikMuter 2.2s linear infinite,listrikKedip .18s steps(2) infinite;
+  z-index:-1;
+  filter:drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 14px #2979ff);
+}
+
+@keyframes listrikMuter{ to{ --sudut:360deg; } }
+@keyframes listrikKedip{
+  0%{opacity:1} 50%{opacity:.55} 100%{opacity:1}
+}
+
+.btn-nexa:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(0,200,255,.55),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn-nexa:active{ transform:scale(.98); }
+
+.nexa-logo-wrap{ position:relative; flex-shrink:0; }
+.nexa-logo{
+  width:44px; height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  background:#0b1e4b;
+  box-shadow:0 0 14px rgba(0,220,255,.8);
+}
+.nexa-dot{
+  position:absolute; right:1px; bottom:1px;
+  width:11px; height:11px;
+  border-radius:50%;
+  background:#22ff88;
+  border:2px solid #4a6cf7;
+}
+.nexa-text{ flex:1; text-align:left; line-height:1.15; }
+.nexa-text strong{ display:block; font-size:16px; letter-spacing:.3px; }
+.nexa-text small{ font-size:11.5px; opacity:.85; }
+.nexa-badge{
+  flex-shrink:0;
+  font-size:11px; font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#00d4ff,#4a6cf7);
+  box-shadow:0 0 12px rgba(0,212,255,.7);
+}
+
+/* ===== NOTIFIKASI ===== */
+.nexa-toast{
+  position:fixed;
+  top:18px; left:50%;
+  transform:translate(-50%,-140%);
+  width:min(92%,400px);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  border-radius:18px;
+  color:#fff;
+  background:linear-gradient(135deg,rgba(20,40,120,.92),rgba(70,40,180,.92));
+  border:1px solid rgba(0,229,255,.7);
+  box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 22px rgba(0,229,255,.55);
+  backdrop-filter:blur(12px);
+  z-index:9999;
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.2);
+  box-sizing:border-box;
+}
+.nexa-toast.show{ transform:translate(-50%,0); }
+.nexa-toast img{
+  width:42px; height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+  box-shadow:0 0 12px rgba(0,229,255,.9);
+}
+.nexa-toast strong{ display:block; font-size:15px; }
+.nexa-toast small{ font-size:12.5px; opacity:.9; }
+
+/* ===== EFEK TOMBOL MULAI BELANJA ===== */
+.btn-belanja{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  animation:belanjaGlow 2.4s ease-in-out infinite;
+}
+
+/* cahaya berdenyut */
+@keyframes belanjaGlow{
+  0%,100%{ box-shadow:0 0 0 rgba(74,144,226,0); }
+  50%{ box-shadow:0 6px 22px rgba(74,144,226,.65); }
+}
+
+/* kilau nyapu dari kiri ke kanan */
+.btn-belanja .kilau{
+  position:absolute;
+  top:0; left:-80%;
+  width:55%; height:100%;
+  background:linear-gradient(105deg,
+    transparent,
+    rgba(255,255,255,.55),
+    transparent);
+  transform:skewX(-20deg);
+  animation:kilauLewat 3s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes kilauLewat{
+  0%{ left:-80%; }
+  45%,100%{ left:130%; }
+}
+
+/* tas belanja goyang ngajak */
+.btn-belanja .tas{
+  display:inline-block;
+  margin-right:6px;
+  transform-origin:50% 0;
+  animation:tasGoyang 1.8s ease-in-out infinite;
+}
+@keyframes tasGoyang{
+  0%,100%{ transform:rotate(0deg); }
+  10%{ transform:rotate(14deg); }
+  20%{ transform:rotate(-12deg); }
+  30%{ transform:rotate(8deg); }
+  40%{ transform:rotate(0deg); }
+}
+
+/* bintang kecil beterbangan */
+.btn-belanja::before,
+.btn-belanja::after{
+  content:'✨';
+  position:absolute;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  animation:bintangNaik 2.6s ease-in infinite;
+}
+.btn-belanja::before{ left:18%; bottom:6px; }
+.btn-belanja::after{ right:16%; bottom:6px; animation-delay:1.3s; }
+
+@keyframes bintangNaik{
+  0%{ transform:translateY(0) scale(.6); opacity:0; }
+  25%{ opacity:1; }
+  100%{ transform:translateY(-34px) scale(1.15) rotate(25deg); opacity:0; }
+}
+
+/* pas di-hover / disentuh, tasnya lompat */
+.btn-belanja:hover .tas,
+.btn-belanja:active .tas{
+  animation:tasLompat .5s ease;
+}
+@keyframes tasLompat{
+  0%,100%{ transform:translateY(0); }
+  40%{ transform:translateY(-6px) rotate(-10deg); }
+  70%{ transform:translateY(0) rotate(6deg); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px){
+  .btn-nexa{ width:92%; padding:8px 14px 8px 10px; }
+  .nexa-logo{ width:40px; height:40px; }
+  .nexa-text strong{ font-size:15px; }
+}
+@media (min-width:768px){
+  .btn-nexa{ width:420px; }
 }
 
     @media (max-width: 767px) {
@@ -400,6 +628,44 @@
     max-height: 38vh;
   }
 }
+
+/* ===== NexaAI sejajar Mulai belanja - DESKTOP ===== */
+@media (min-width: 768px){
+  .btn-nexa{
+    margin:14px 0 0 30px;   /* kiri sama persis kayak .button */
+    width:344px;             /* lebar sama kayak tombol Mulai belanja */
+    color:#001F3F;
+    background:linear-gradient(135deg,rgba(0,31,63,.10),rgba(74,144,226,.12));
+    box-shadow:0 8px 24px rgba(0,31,63,.18);
+    margin-top: 50px;
+  }
+  .nexa-text small{ color:#33506e; opacity:1; }
+}
+
+/* laptop 1024-1366, tombol atas lo padding-nya lebih gede */
+@media (min-width:1024px) and (max-width:1366px){
+  .btn-nexa{ width:374px; }
+}
+
+/* ===== Sejajarin tombol - HP ===== */
+@media (max-width:767px){
+  .button{
+    display:block;
+    box-sizing:border-box;
+    width:calc(100% - 60px);
+    max-width:none;
+    margin:0 0 0 30px;
+    padding:15px 20px;
+    text-align:center;
+  }
+
+  .btn-nexa{
+    box-sizing:border-box;
+    width:calc(100% - 60px);
+    margin:14px 0 0 30px;
+    color:#fff;
+  }
+}
 </style>
 
 <canvas id="efek" aria-hidden="true"
@@ -481,6 +747,22 @@
   }
   gambar();
 })();
+</script>
+
+<script>
+  const btnNexa = document.getElementById('btnNexa')
+  const toastNexa = document.getElementById('nexaToast')
+  let timerNexa
+
+  btnNexa.addEventListener('click', function(e){
+    e.preventDefault()
+    toastNexa.classList.add('show')
+
+    clearTimeout(timerNexa)
+    timerNexa = setTimeout(() => {
+      toastNexa.classList.remove('show')
+    }, 3500)
+  })
 </script>
 </body>
 </html>
