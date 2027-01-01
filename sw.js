@@ -5,7 +5,7 @@ self.addEventListener("install", (e) => {
 const CACHE_NAME = "fyzz-v7"; // penting! ganti tiap deploy biar cache ke-reset
 const urlsToCache = [
   "https://fyzz-career.vercel.app/",
-  "https://fyzz-career.vercel.app/toko.html",
+  "https://fyzz-career.vercel.app/homepage-2.html",
   "https://fyzz-career.vercel.app/manifest.json",
   "https://fyzz-career.vercel.app/favicon-192.png",
   "https://fyzz-career.vercel.app/favicon-512.png",
