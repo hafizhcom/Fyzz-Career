@@ -103,6 +103,23 @@
         style="background-color: white; color: black; box-shadow: none"
         >Kalkulator Harga</a
       >
+
+       <button id="btnNexa" class="btn-nexa" type="button">
+  <img src="nexa-logo.jpeg" alt="NexaAI" class="nexa-logo">
+  <span>NexaAI</span>
+  <span class="nexa-badge">SEGERA</span>
+</button>
+
+<div id="nexaToast" class="nexa-toast" role="status">
+  <div class="nexa-toast-icon">
+    <img src="nexa-logo.jpeg" alt="NexaAI">
+  </div>
+  <div class="nexa-toast-text">
+    <strong>NexaAI Segera Hadir</strong>
+    <small>Asisten AI pintar akan segara hadir per-januari 2026.</small>
+  </div>
+  <button class="nexa-toast-close" type="button" aria-label="Tutup">✕</button>
+</div>
     </section>
 
     <div class="box">
@@ -879,6 +896,28 @@
     tahunSekarang > tahunAwal
       ? `${tahunAwal}–${tahunSekarang}`
       : tahunAwal
+</script>
+
+    <script>
+   const btnNexa = document.getElementById('btnNexa')
+  const toastNexa = document.getElementById('nexaToast')
+  const closeNexa = toastNexa.querySelector('.nexa-toast-close')
+  let timerNexa
+
+  function tutupToastNexa() {
+    toastNexa.classList.remove('show')
+    clearTimeout(timerNexa)
+  }
+
+  btnNexa.addEventListener('click', function(e) {
+    e.preventDefault()
+    toastNexa.classList.add('show')
+
+    clearTimeout(timerNexa)
+    timerNexa = setTimeout(tutupToastNexa, 3500)
+  })
+
+  closeNexa.addEventListener('click', tutupToastNexa)
 </script>
   </body>
 </html>
